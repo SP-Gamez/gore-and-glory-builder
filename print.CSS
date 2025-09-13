@@ -1,0 +1,53 @@
+/* Print Styles */
+@media print {
+    body {
+        background-color: white;
+        color: black;
+    }
+    
+    #gore-and-glory-warband-builder {
+        max-width: 100%;
+        padding: 0;
+    }
+    
+    header {
+        display: none;
+    }
+    
+    .file-controls, .add-btn, .edit-btn, .delete-btn, .model-builder {
+        display: none !important;
+    }
+    
+    .warband-container {
+        display: block;
+    }
+    
+    .warband-overview {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    .model-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #ddd;
+    }
+    
+    .model-card-actions {
+        display: none;
+    }
+    
+    .model-card-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .model-card-stat {
+        background-color: transparent;
+        color: black;
+        border: 1px solid #ddd;
+    }
+    
+    @page {
+        margin: 1cm;
+    }
+}

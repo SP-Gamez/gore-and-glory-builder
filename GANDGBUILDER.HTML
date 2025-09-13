@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gore and Glory Warband Builder</title>
+    <link rel="stylesheet" href="css/warband-builder.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+    <div id="gore-and-glory-warband-builder">
+        <header>
+            <h1>Gore and Glory Warband Builder</h1>
+            <div class="file-controls">
+                <button id="new-warband-btn">New Warband</button>
+                <button id="save-warband-btn">Save Warband</button>
+                <button id="load-warband-btn">Load Warband</button>
+                <button id="print-warband-btn">Print Warband</button>
+                <input type="file" id="load-warband-file" accept=".json" style="display: none;">
+            </div>
+        </header>
+
+        <div class="warband-container">
+            <div class="warband-overview">
+                <div class="warband-header">
+                    <div class="warband-name-container">
+                        <label for="warband-name">Warband Name:</label>
+                        <input type="text" id="warband-name" placeholder="Enter warband name">
+                    </div>
+                    <div class="warband-faction-container">
+                        <label for="warband-faction">Faction:</label>
+                        <select id="warband-faction">
+                            <option value="">Select a faction</option>
+                        </select>
+                    </div>
+                    <div class="warband-glory-container">
+                        <label for="warband-glory-limit">Glory Limit:</label>
+                        <input type="number" id="warband-glory-limit" value="500" min="100" step="100">
+                    </div>
+                </div>
+
+                <div class="warband-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Glory Used:</span>
+                        <span id="glory-used">0</span>/<span id="glory-limit">500</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Gold Available:</span>
+                        <span id="gold-available">350</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Gold Used:</span>
+                        <span id="gold-used">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Models:</span>
+                        <span id="model-count">0</span>/15
+                    </div>
+                </div>
+
+                <div class="warband-models">
+                    <h2>Models <button id="add-model-btn" class="add-btn">+ Add Model</button></h2>
+                    <div id="model-list" class="model-list"></div>
+                </div>
+            </div>
+
+            <div id="model-builder" class="model-builder hidden">
+                <h2>Model Builder</h2>
+                <div class="model-builder-content">
+                    <div class="model-builder-header">
+                        <div class="model-name-container">
+                            <label for="model-name">Model Name:</label>
+                            <input type="text" id="model-name" placeholder="Enter model name">
+                        </div>
+                        <button id="close-model-builder" class="close-btn">×</button>
+                    </div>
+
+                    <div class="model-builder-sections">
+                        <div class="model-section">
+                            <h3>Character & Class</h3>
+                            <div class="form-group">
+                                <label for="model-character">Character:</label>
+                                <select id="model-character">
+                                    <option value="">Select a character</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="model-class">Class:</label>
+                                <select id="model-class">
+                                    <option value="">Select a class</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="model-level">Level:</label>
+                                <select id="model-level">
+                                    <option value="1">Level 1 (15 Glory, 1 Upgrade Point)</option>
+                                    <option value="2">Level 2 (30 Glory, 3 Upgrade Points)</option>
+                                    <option value="3">Level 3 (45 Glory, 5 Upgrade Points)</option>
+                                    <option value="4">Level 4 (60 Glory, 7 Upgrade Points)</option>
+                                    <option value="5">Level 5 (75 Glory, 9 Upgrade Points)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="model-spellcaster">Spellcaster:</label>
+                                <input type="checkbox" id="model-spellcaster">
+                                <span id="spellcaster-cost">(+20 Glory)</span>
+                            </div>
+                        </div>
+
+                        <div class="model-section">
+                            <h3>Stats</h3>
+                            <div class="stats-container">
+                                <div class="stat-item">
+                                    <span class="stat-label">CS:</span>
+                                    <span id="stat-cs">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">MI:</span>
+                                    <span id="stat-mi">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">AG:</span>
+                                    <span id="stat-ag">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">BD:</span>
+                                    <span id="stat-bd">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">MR:</span>
+                                    <span id="stat-mr">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Size:</span>
+                                    <span id="stat-size">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">DT:</span>
+                                    <span id="stat-dt">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">AP:</span>
+                                    <span id="stat-ap">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="model-section">
+                            <h3>Upgrades <span id="upgrade-points-remaining">0 points remaining</span></h3>
+                            <div class="upgrade-container">
+                                <div class="upgrade-section">
+                                    <h4>Traits</h4>
+                                    <div id="trait-upgrades" class="upgrade-list"></div>
+                                    <button id="add-trait-btn" class="add-upgrade-btn">+ Add Trait</button>
+                                </div>
+                                <div class="upgrade-section">
+                                    <h4>Skill Increases</h4>
+                                    <div id="skill-upgrades" class="upgrade-list"></div>
+                                    <button id="add-skill-btn" class="add-upgrade-btn">+ Add Skill</button>
+                                </div>
+                                <div class="upgrade-section">
+                                    <h4>Physical Increases</h4>
+                                    <div id="physical-upgrades" class="upgrade-list"></div>
+                                    <button id="add-physical-btn" class="add-upgrade-btn">+ Add Physical</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="model-section">
+                            <h3>Equipment <span id="gold-remaining">0 gold remaining</span></h3>
+                            <div class="equipment-container">
+                                <div class="equipment-section">
+                                    <h4>Weapons (0/3)</h4>
+                                    <div id="weapon-list" class="equipment-list"></div>
+                                    <button id="add-weapon-btn" class="add-equipment-btn">+ Add Weapon</button>
+                                </div>
+                                <div class="equipment-section">
+                                    <h4>Armor</h4>
+                                    <div id="armor-list" class="equipment-list"></div>
+                                    <button id="add-armor-btn" class="add-equipment-btn">+ Add Armor</button>
+                                </div>
+                                <div class="equipment-section">
+                                    <h4>Shield</h4>
+                                    <div id="shield-list" class="equipment-list"></div>
+                                    <button id="add-shield-btn" class="add-equipment-btn">+ Add Shield</button>
+                                </div>
+                                <div class="equipment-section">
+                                    <h4>Special Item</h4>
+                                    <div id="special-item-list" class="equipment-list"></div>
+                                    <button id="add-special-item-btn" class="add-equipment-btn">+ Add Special Item</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="model-section">
+                            <h3>Traits & Abilities</h3>
+                            <div class="traits-abilities-container">
+                                <div class="traits-section">
+                                    <h4>Traits</h4>
+                                    <ul id="traits-list" class="traits-abilities-list"></ul>
+                                </div>
+                                <div class="abilities-section">
+                                    <h4>Abilities</h4>
+                                    <ul id="abilities-list" class="traits-abilities-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="model-section spells-section">
+                            <h3>Spells</h3>
+                            <ul id="spells-list" class="spells-list"></ul>
+                        </div>
+                    </div>
+
+                    <div class="model-builder-footer">
+                        <button id="save-model-btn" class="save-btn">Save Model</button>
+                        <button id="cancel-model-btn" class="cancel-btn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-container" class="modal-container hidden">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="modal-title">Title</h3>
+                    <button id="modal-close" class="close-btn">×</button>
+                </div>
+                <div id="modal-content" class="modal-content"></div>
+                <div class="modal-footer">
+                    <button id="modal-confirm" class="confirm-btn">Confirm</button>
+                    <button id="modal-cancel" class="cancel-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/ui-controller.js"></script>
+    <script src="js/import-export.js"></script>
+    <script src="js/warband-builder.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const builder = new GoreAndGloryBuilder({
+                containerId: 'gore-and-glory-warband-builder',
+                defaultGlory: 500
+            });
+        });
+    </script>
+</body>
+</html>
